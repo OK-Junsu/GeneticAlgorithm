@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:GeneticAlgorithm"
-        Title="GA Shape Packing Test" Height="1000" Width="650">
+        Title="GA Shape Packing Test" Height="1050" Width="1800">
 
     <Window.DataContext>
         <local:MainWindowViewModel/>
@@ -25,8 +25,11 @@
             <TextBlock Text="Scale:" />
             <TextBox x:Name="ScaleBox" Text="{Binding Scale}" />
 
-            <TextBlock Text="Radius:" />
-            <TextBox x:Name="RadiusBox" Text="{Binding Radius}" />
+            <TextBlock Text="Rect Width:" />
+            <TextBox x:Name="RectWidthBox" Text="{Binding RectWidth}" />
+
+            <TextBlock Text="Rect Height:" />
+            <TextBox x:Name="RectHeightBox" Text="{Binding RectHeight}" />
 
             <TextBlock Text="Population Size:" />
             <TextBox x:Name="PopulationSizeBox" Text="{Binding PopSize}" />
@@ -34,26 +37,18 @@
             <TextBlock Text="Max Generations:" />
             <TextBox x:Name="MaxGenerationsBox" Text="{Binding MaxGen}" />
 
-            <TextBlock Text="Rect Width:" />
-            <TextBox x:Name="RectWidthBox" Text="{Binding RectWidth}" />
+            <TextBlock Text="Shape Count:" />
+            <TextBox x:Name="ShapeCountBox" Text="{Binding ShapeCount}" />
 
-            <TextBlock Text="Rect Height:" />
-            <TextBox x:Name="RectHeightBox" Text="{Binding RectHeight}" />
+            <Button x:Name="BtnApply" Content="Apply" Click="Apply_Click" Margin="5 10 5 5"/>
 
-            <TextBlock Text="What Case:" />
-            <ComboBox x:Name="WhatCaseBox" SelectedValue="{Binding WhatCase}" SelectedValuePath="Content">
-                <ComboBoxItem Content="랜덤" />
-                <ComboBoxItem Content="사각" />
-                <ComboBoxItem Content="육각" />
-            </ComboBox>
+            <TextBlock Margin="0 20 0 0"/>
 
-            <Button x:Name="BtnApply" Content="Apply" Click="Apply_Click" Margin="5"/>
-
+            <Button x:Name="BtnDrawShapes" Content="Draw Shapes" Margin="5" Click="BtnDrawShapes_Click"/>
+            
             <Button x:Name="BtnClearCanvas" Content="Clear Canvas" Margin="5" Click="BtnClearCanvas_Click"/>
 
             <Button x:Name="BtnClearConsole" Content="Clear Console" Margin="5" Click="BtnClearConsole_Click"/>
-
-            <Button x:Name="BtnCircle" Content="Circle Packing" Margin="5" Click="BtnCircle_Click"/>
 
             <Button x:Name="BtnStop" Content="Stop" Margin="5" Click="BtnStop_Click" IsEnabled="False"/>
         </StackPanel>

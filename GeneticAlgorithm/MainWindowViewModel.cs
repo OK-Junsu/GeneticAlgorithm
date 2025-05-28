@@ -12,7 +12,7 @@ namespace GeneticAlgorithm
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new(propertyName));
 
-        private double _scale = 0.1;
+        private double _scale = 1;
         public double Scale
         {
             get => _scale;
@@ -25,16 +25,31 @@ namespace GeneticAlgorithm
                 }
             }
         }
-        private double _Radius = 50;
-        public double Radius
+
+        private int _RectWidth = 1500;
+        public int RectWidth
         {
-            get => _Radius;
+            get => _RectWidth;
             set
             {
-                if (_Radius != value)
+                if (_RectWidth != value)
                 {
-                    _Radius = value;
-                    OnPropertyChanged(nameof(Radius));
+                    _RectWidth = value;
+                    OnPropertyChanged(nameof(RectWidth));
+                }
+            }
+        }
+
+        private int _RectHeight = 1000;
+        public int RectHeight
+        {
+            get => _RectHeight;
+            set
+            {
+                if (_RectHeight != value)
+                {
+                    _RectHeight = value;
+                    OnPropertyChanged(nameof(RectHeight));
                 }
             }
         }
@@ -67,44 +82,16 @@ namespace GeneticAlgorithm
             }
         }
 
-        private int _RectWidth = 3000;
-        public int RectWidth
+        private int _ShapeCount = 100;
+        public int ShapeCount
         {
-            get => _RectWidth;
+            get => _ShapeCount;
             set
             {
-                if (_RectWidth != value)
+                if (_ShapeCount != value)
                 {
-                    _RectWidth = value;
-                    OnPropertyChanged(nameof(RectWidth));
-                }
-            }
-        }
-
-        private int _RectHeight = 9000;
-        public int RectHeight
-        {
-            get => _RectHeight;
-            set
-            {
-                if (_RectHeight != value)
-                {
-                    _RectHeight = value;
-                    OnPropertyChanged(nameof(RectHeight));
-                }
-            }
-        }
-
-        private string _WhatCase = "랜덤";
-        public string WhatCase
-        {
-            get => _WhatCase;
-            set
-            {
-                if (_WhatCase != value)
-                {
-                    _WhatCase = value;
-                    OnPropertyChanged(nameof(WhatCase));
+                    _ShapeCount = value;
+                    OnPropertyChanged(nameof(ShapeCount));
                 }
             }
         }
